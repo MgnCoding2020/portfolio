@@ -94,7 +94,7 @@ Use this, or Michael's own rewrite, as the home page headline and subline. Every
 
 1. **Name + position** (headline and subline above). Buttons: *See the work* · *Resume* · *Email me*.
 2. **Proof strip**: three short facts with numbers, for example "Inventory audit (IRDR) compliance: ~63–70% → 99%+ in one month (Amazon, 2023)", "Workspace: a SharePoint-style platform, 454 automated checks", "GRC labs mapped to NIST 800-53, NIST 800-171 and PCI DSS 4.0.1." (Count the labs yourself before adding a number.)
-3. **Featured case studies**: three cards (GRC Security Program, Workspace, Home EDR). Each card: title, one line, audience tags, status badge. Workspace may show an **In progress** badge until its full case study is written.
+3. **Featured case studies**: three cards (GRC Security Program, Workspace, Home EDR). *Updated 2026-12-26: now GRC Security Program, Home PC recovery (the only real-world project, moved up for the IT-support door), Cyber Home Lab; Workspace and Home EDR follow on `/work/`.* Each card: title, one line, audience tags, status badge. Workspace may show an **In progress** badge until its full case study is written.
 4. **What I'm looking for**: one honest paragraph (entry-level GRC/compliance, M365 admin or IAM; Orlando or remote; open to mentorship-heavy roles).
 5. **"Also: websites and tools for small businesses"**: a visually separate band with one line, the Little Saporito Press card, and a link to `/work-with-me/`.
 6. **Footer**: email, LinkedIn, GitHub, "Last updated" date. (TryHackMe dropped 2026-10-22 -- inactive for months and Michael's not pursuing that direction; see §2-adjacent decision log below.)

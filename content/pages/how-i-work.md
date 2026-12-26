@@ -22,7 +22,7 @@ A control nobody verifies isn't a control. That applies to a security policy, an
 
 ## How I use AI
 
-I use AI tools, mainly Claude and Claude Code, the way a lot of developers now do: to draft code and documents faster. Everything on this site was tested against the real thing — a real repo, a real test run, a real command — not just written and trusted. I can walk through how any part of it works. I label what I've verified and what I haven't, because that's the same habit an auditor needs, and it's one I'd rather practice here than only learn on the job.
+I don't write code from scratch on my own. I can read it, follow what it does and know what to ask for, and I use AI tools, mainly Claude and Claude Code, to write it and to draft documents faster. My part is the problem, the decisions and the checking: what to build, what it has to prove, and whether it actually does. Everything on this site was tested against the real thing — a real repo, a real test run, a real command — not just written and trusted. I can walk through how any part of it works. I label what I've verified and what I haven't, because that's the same habit an auditor needs, and it's one I'd rather practice here than only learn on the job.
 
 ## What "verified" means here
 
