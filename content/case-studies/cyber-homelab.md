@@ -94,7 +94,7 @@ I went to pull an audit report on sharing activity and found that **unified audi
 
 Enabling it is not retroactive. That history is simply gone and cannot be reconstructed.
 
-Then the fix went wrong in a more interesting way. I'd concluded the blocker was that the tenant had never run `Enable-OrganizationCustomization`, a one-time Exchange Online bootstrap that tenant-wide admin cmdlets depend on. I wrote a remediation script to run both steps. Its own before-check reported `IsDehydrated: False` — the organization was *already* customized, probably triggered silently by an earlier admin-center action. **My diagnosis was wrong.** The actual fix was one line: `Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true`.
+Then the fix went wrong in a more interesting way. I'd concluded the blocker was that the tenant had never run `Enable-OrganizationCustomization`, a one-time Exchange Online bootstrap that tenant-wide admin cmdlets depend on. I built a remediation script with AI help to run both steps. Its own before-check reported `IsDehydrated: False` — the organization was *already* customized, probably triggered silently by an earlier admin-center action. **My diagnosis was wrong.** The actual fix was one line: `Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true`.
 
 So I verified it end to end rather than trusting the toggle. I performed a deliberate test action — granting a user read access to the restricted library — and searched the log for it. Twenty-seven records came back, and the timeline matched what I'd actually done, including the part I'd done wrong:
 

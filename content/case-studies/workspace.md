@@ -10,7 +10,7 @@ verified_summary: "Confirmed against the repo's own docs/STATUS.md 2026-10-21. N
 audience: [m365, iam, security]
 stack: [JavaScript, SharePoint REST, MSAL, Microsoft Graph, PowerShell, Playwright]
 repo: https://github.com/MgnCoding2020/workspace
-featured: 2
+featured: 4
 ---
 
 <!-- DRAFT: fourth case study, written per CLAUDE.md §3 template. Repo made public by Michael 2026-10-21. -->

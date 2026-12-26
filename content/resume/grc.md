@@ -23,7 +23,7 @@ Entry-level GRC and IT compliance candidate. At an Amazon new-site launch, raise
 - **Identity and access:** access reviews, Privileged Identity Management, least privilege, RBAC, Microsoft Entra ID, MFA, Conditional Access (report-only testing), Microsoft 365 and SharePoint
 - **Audit and monitoring:** unified audit logging, eDiscovery and legal hold, Sysmon, Wireshark, Nmap
 - **Technical controls:** DISA STIG hardening, SCAP Compliance Checker and STIG Viewer, Windows 10/11 and Server 2022
-- **Scripting and tools:** PowerShell, Python (basic), GitHub Actions, Git, Playwright
+- **Scripting and tools:** PowerShell (running, modifying and testing scripts), Python (reading and testing), AI-assisted development with Claude Code, GitHub Actions, Git, Playwright
 
 ## Compliance Projects
 
@@ -33,7 +33,7 @@ Entry-level GRC and IT compliance candidate. At an Amazon new-site launch, raise
 *2025 – 2026*
 
 - Built a security program for a fictional card-accepting small business: asset inventory, risk register, and a 41-control matrix across 16 NIST SP 800-53 families, 36 of them mapped to PCI DSS 4.0.1.
-- Wrote 11 policies, 15 procedures and 7 incident-response playbooks, plus Python evidence checks for MFA, access-review, privileged-access and incident-log exceptions, tracked in a POA&M.
+- Wrote 11 policies, 15 procedures and 7 incident-response playbooks, plus AI-assisted Python evidence checks for MFA, access-review, privileged-access and incident-log exceptions, tracked in a POA&M.
 - Ran 10 vendor risk assessments (including Stripe and Cloudflare) and a vendor exit, and a quarterly access review across 5 business systems.
 - Managed a Google Workspace to Microsoft 365 migration through change records, with redacted evidence from a live Entra ID tenant.
 

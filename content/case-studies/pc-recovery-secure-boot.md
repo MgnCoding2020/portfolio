@@ -9,6 +9,7 @@ verified: "Done hands-on at the PC in late November 2026. Each control was check
 verified_summary: "Checked on the device in late November 2026: eight of nine controls passed live tests, the ninth by configuration. Featured with the owners' permission, names withheld."
 audience: [endpoint, security]
 stack: [Windows 11 Home, UEFI / Secure Boot, PowerShell, Windows Update, Microsoft Edge]
+featured: 2
 ---
 
 ## At a glance
