@@ -5,16 +5,11 @@ slug: pc-recovery-secure-boot
 summary: "An HP all-in-one that wouldn't boot, traced to Microsoft's 2026 Secure Boot certificate change rather than a hardware fault, recovered without replacing anything, then hardened against tech-support scams for an older user."
 date: 2026-11
 status: "Real-world use"
-verified: "Done hands-on at the PC in late November 2026. Each control was checked on the device at its own status or settings page, and eight of nine passed a live test using harmless test addresses published by Microsoft and Cloudflare. The ninth, Edge's Scareware blocker, is verified by configuration only, because Microsoft publishes no test page for it. The full write-up has the commands, results and redacted screenshots. Names are withheld."
-verified_summary: "Checked on the device in late November 2026: eight of nine controls passed live tests, the ninth by configuration. Names withheld."
+verified: "Done hands-on at the PC in late November 2026. Each control was checked on the device at its own status or settings page, and eight of nine passed a live test using harmless test addresses published by Microsoft and Cloudflare. The ninth, Edge's Scareware blocker, is verified by configuration only, because Microsoft publishes no test page for it. Featured with the owners' permission; names and personal details are withheld, and the screenshots show only the device. A check-in with the household in late December 2026 found everything still working."
+verified_summary: "Checked on the device in late November 2026: eight of nine controls passed live tests, the ninth by configuration. Featured with the owners' permission, names withheld."
 audience: [endpoint, security]
 stack: [Windows 11 Home, UEFI / Secure Boot, PowerShell, Windows Update, Microsoft Edge]
 ---
-
-<!-- DRAFT for Michael's review. Condensed from his full write-up (2026-11-28). Before merging:
-     TODO(michael): get the owners' OK to feature this, even with names withheld (CLAUDE.md §1: written permission, a text is enough).
-     TODO(michael): the full write-up's encryption decision says "Verify first" but not what was found -- add the result there, and here if it matters.
-     Screenshots: four cropped from the full write-up's photos (source .docx kept in gitignored private/). -->
 
 ## At a glance
 
@@ -110,7 +105,7 @@ One change costs nothing and closes a common scam outright. The antivirus has a 
 - **Passed a live test:** filtered DNS (with a control lookup against Cloudflare's unfiltered resolver to prove the filter did the blocking), SmartScreen for sites and downloads, the pop-up blocker, blocked notifications, uBlock Origin Lite, the firmware hide, and an antivirus scan.
 - **Verified by configuration only:** Edge's Scareware blocker, because Microsoft publishes no test page for it. I didn't build a fake scam page to test it, since a convincing one would work as a real scam.
 - **A gap worth knowing:** SmartScreen's "suspicious site" tier only shows a warning badge and still loads the page, so that tier depends on the user noticing it.
-- **Not done:** Secure Boot is still off, and there's no separate admin account yet.
+- **Not done:** Secure Boot is still off, and there's no separate admin account yet. A check-in in late December found no problems, but that's the household's report, not a re-test.
 
 <figure>
 <img src="/img/pc-recovery-secure-boot/dns-control-test.webp" alt="Two Resolve-DnsName lookups of malware.testcategory.com. Against Cloudflare's filtered resolver 1.1.1.2 it returns 0.0.0.0 and ::. Against the unfiltered resolver 1.1.1.1 it returns real Cloudflare IPv4 and IPv6 addresses." width="1600" height="560">
