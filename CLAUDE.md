@@ -165,6 +165,7 @@ Status as of 2026-10-09. "Ready" means the project itself is ready; the write-up
 | 8 | **Home EDR** (baseline + drift detection for his own PC) | See the angle below | Endpoint, GRC (continuous control validation) | Sample reports (sanitised) | Yes |
 | 8b | **Cybersecurity Monitoring Lab** (Sysmon, Wireshark, Nmap, Nessus) | Short "lab notes" entry, linked from the Home EDR case study | SOC-adjacent | No | Yes |
 | 9 | **Timesheets in Workspace** (future) | The multi-user rebuild of #6, with segregation-of-duties controls and an audit log | GRC, M365 | Yes, via the Workspace demo | After Workspace U3/U4 |
+| 10 | **Home PC recovery and scam hardening** (independent work on a family member's PC; no repo) | Secure Boot certificate failure traced to root cause, risky firmware blocked, layered anti-scam controls tested on the device | Endpoint, security | No (4 screenshots) | **Live 2026-12-26**, with the owners' permission; source write-up in gitignored `private/` |
 
 **Launch set (v1): five case studies.**
 - **Hire-me door:** #2 GRC Security Program (with #4 folded in), #3 STIG / 800-171, #1 Workspace
