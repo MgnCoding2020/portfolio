@@ -13,12 +13,14 @@ stack: [Windows 11 Home, UEFI / Secure Boot, PowerShell, Windows Update, Microso
 
 ## At a glance
 
-- **Problem:** A family member's HP all-in-one showed "Secure Boot Violation — Invalid signature detected," then "Boot Device Not Found (3F0)." A previous technician's hardware tests had all passed, but they couldn't reinstall Windows. The main user is an older adult who is especially at risk from fake "call this number" pop-ups.
+- **Problem:** A family member's HP all-in-one showed "Secure Boot Violation — Invalid signature detected," then "Boot Device Not Found (3F0)." A previous technician's hardware tests had all passed, but they couldn't reinstall Windows and told the owners they'd need a new PC. The owners are an older couple, more likely than most to fall for a simple phishing attempt or a fake "call this number" pop-up.
 - **What I built:** A recovery that got the PC booting and fully patched without replacing hardware, a deliberate block on a risky firmware update, and layered browser and Windows controls between the user and a tech-support scam.
 - **Evidence:** the root cause confirmed with a PowerShell check of the firmware's signature database; the firmware updates hidden and confirmed with a hidden-updates query; each control tested or checked on the device.
 - **Status:** Real-world use, on a family member's PC. Names withheld.
 
 ## The problem
+
+A previous technician ran full hardware diagnostics, tried to reinstall Windows 11, and when that failed, told the owners the PC wasn't recoverable and they would need to buy a new one. Before accepting that, I researched the red error on the screen. It turned out the PC was recoverable, and fairly easily.
 
 The symptoms looked like a dead drive, but the hardware tests said otherwise. Passing diagnostics plus a signature error pointed to a trust problem. Microsoft is replacing its 2011 Secure Boot certificates, which begin expiring in June 2026, and Windows Update had installed a boot loader signed with the new Windows UEFI CA 2023 certificate. This PC's firmware was HP BIOS F.33 from 2021, which didn't trust that certificate. Once the boot loader was rejected, the firmware had nothing it was allowed to start, hence the 3F0 error. Current Windows install media uses the same newly signed boot loader, which is why the earlier reinstall failed too.
 
@@ -67,7 +69,7 @@ The work had real limits. Windows 11 Home has no Group Policy Editor and isn't m
 <figcaption>A scam has to get past every stage to work. Each stage has its own control underneath it.</figcaption>
 </figure>
 
-**Recovery.** In the BIOS I turned Secure Boot off, left Legacy Support off (Windows 11 needs UEFI) and kept the keys intact. Windows went straight into setup. I declined the optional data-sharing settings and the restore from another household PC, so nothing was carried over into a machine I was about to lock down. Then I installed every Windows update one at a time, except the HP firmware.
+**Recovery.** In the BIOS I turned Secure Boot off, left Legacy Support off (Windows 11 needs UEFI) and kept the keys intact. Windows went straight into setup: the previous technician's reinstall had been waiting all along, and it finished once the firmware let it start. I declined the optional data-sharing settings and the restore from another household PC, so nothing was carried over into a machine I was about to lock down. Then I installed every Windows update one at a time, except the HP firmware.
 
 **Confirming the cause.** A PowerShell check of the firmware's signature database came back `False` for the 2023 certificate, which confirmed the diagnosis.
 
@@ -76,7 +78,9 @@ The work had real limits. Windows 11 Home has no Group Policy Editor and isn't m
 <figcaption>Three checks in one window: the 2023 certificate is not in the firmware's database, no certificate update is queued, and Windows has logged no Secure Boot update events.</figcaption>
 </figure>
 
-**Hardening.** The controls follow a scam from start to finish, as in the diagram. Edge uses Cloudflare's filtered DNS (malware-blocking, widened after testing to block adult content too), uBlock Origin Lite, SmartScreen and enhanced security mode. The Scareware blocker was off by default on this PC, because Edge only turns it on automatically for machines with 5 or more CPU cores, so I turned it on. Site notifications are blocked. Quick Assist is uninstalled and Remote Assistance is off, and Windows 11 Home can't accept incoming Remote Desktop anyway. Edge sync is off on this PC only, so nothing spreads to the other household laptop. Sign-in, passwords, favorites and saved logins stayed as they were.
+**Hardening.** The aim was less to look at, not only fewer threats. The owners are more likely than most to click a convincing pop-up or call a number on the screen, and even legitimate sites are full of ads, pop-ups and notification prompts that look official. So every layer removes noise as well as blocking known-bad sites: the fewer things that appear on screen, the fewer there are to fall for.
+
+The controls follow a scam from start to finish, as in the diagram. Edge uses Cloudflare's filtered DNS (malware-blocking, widened after testing to block adult content too), uBlock Origin Lite, SmartScreen and enhanced security mode. The Scareware blocker was off by default on this PC, because Edge only turns it on automatically for machines with 5 or more CPU cores, so I turned it on. Site notifications are blocked. Quick Assist is uninstalled and Remote Assistance is off, and Windows 11 Home can't accept incoming Remote Desktop anyway. Edge sync is off on this PC only, so nothing spreads to the other household laptop. Sign-in, passwords, favorites and saved logins stayed as they were.
 
 One change costs nothing and closes a common scam outright. The antivirus has a lifetime license, so I turned off its marketing and subscription notifications. Any "your antivirus has expired" message on this PC is now fake by definition, which gives the household a rule that's easy to remember.
 
@@ -85,7 +89,7 @@ One change costs nothing and closes a common scam outright. The antivirus has a 
 - **Chose to turn Secure Boot off rather than reinstall or replace hardware,** because it was the least invasive fix, fully reversible, and the only option that addressed the actual cause.
 - **Chose to block the HP firmware updates Windows offered rather than install them.** HP's forums document boot loops on this board family after BIOS updates pushed through Windows Update. A hardware check showed a Ryzen 3 CPU on a board reporting 86F3, the same combination behind those reports, so I hid both firmware offers through the Windows Update API.
 - **Chose to leave Secure Boot off for now rather than turn it back on.** Turning it on without the 2023 certificate would bring back the boot failure. The risk accepted is losing pre-boot protection, which is low for a home PC compared with the scam risk being addressed.
-- **Chose layered browser and Windows controls over a separate admin account for now,** because the household asked for no new passwords. Security that people won't live with gets undone. The separate account is still on the list.
+- **Chose layered browser and Windows controls over a separate admin account for now,** because the owners asked for no new passwords, so I chose controls that work without them doing anything differently. The separate account is still on the list.
 
 ## What went wrong, and what I changed
 
@@ -121,4 +125,4 @@ One change costs nothing and closes a common scam outright. The antivirus has a 
 
 People-side controls matter as much as the technical ones: a note on the monitor saying warnings with a phone number are fake, and a household rule that no real company calls to fix a computer or asks for gift cards.
 
-I used AI assistance for research and drafting. Every command was run and verified on the device.
+I diagnosed the problem and found the fix myself, and used AI to help write it up faster and more cleanly. Every command was run and verified on the device.
