@@ -32,9 +32,10 @@ Entry-level GRC and IT compliance candidate. At an Amazon new-site launch, raise
 ### GRC Security Program: Burn and Churn Coffee
 *2025 – 2026*
 
-- Built a security program for a fictional card-accepting small business: asset inventory, risk register, and a 15-control matrix across 11 NIST SP 800-53 families, crosswalked to PCI DSS 4.0.1.
-- Wrote 4 policies, 4 procedures and 4 incident-response playbooks, plus Python evidence checks for privileged-access and incident-log exceptions, tracked in a POA&M.
-- Assessed a simulated payroll vendor (inherent risk High, 4 findings, approved with conditions at Moderate residual risk) and ran a quarterly access review across 5 business systems.
+- Built a security program for a fictional card-accepting small business: asset inventory, risk register, and a 41-control matrix across 16 NIST SP 800-53 families, 36 of them mapped to PCI DSS 4.0.1.
+- Wrote 11 policies, 15 procedures and 7 incident-response playbooks, plus Python evidence checks for MFA, access-review, privileged-access and incident-log exceptions, tracked in a POA&M.
+- Ran 10 vendor risk assessments (including Stripe and Cloudflare) and a vendor exit, and a quarterly access review across 5 business systems.
+- Managed a Google Workspace to Microsoft 365 migration through change records, with redacted evidence from a live Entra ID tenant.
 
 ### Cyber Home Lab: Entra ID and SharePoint governance
 *2025 – 2026*

@@ -36,7 +36,7 @@ I learn by building, and then by auditing what I built. Three examples, each wit
 
 - [**Workspace**](/work/workspace/) — a SharePoint-shaped intranet that runs on three different backends, with 454 automated checks and a stored-XSS flaw I found and fixed across 60 insertion points.
 - [**A cyber home lab**](/work/cyber-homelab/) — Entra ID and SharePoint governance in a live Microsoft 365 tenant, then reviewed against itself. That review is how I found the audit log had never been switched on.
-- [**A GRC program for a business that doesn't exist**](/work/grc-security-program/) — Burn and Churn Coffee, a fictional card-accepting small business, taken from asset inventory through a 15-control matrix to a POA&M.
+- [**A GRC program for a business that doesn't exist**](/work/grc-security-program/) — Burn and Churn Coffee, a fictional card-accepting small business, taken from asset inventory through a 41-control matrix to a POA&M.
 
 **WinSysConfig** is the one without a write-up yet: a Windows settings tool that journals every change it makes, with no network listener at all. It gets its own case study once its writes and journal are pushed.
 

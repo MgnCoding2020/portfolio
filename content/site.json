@@ -16,9 +16,9 @@
   },
   "lookingFor": "Entry-level roles in GRC and compliance, IT audit, Microsoft 365 administration or identity and access, in Orlando or remote. I'd especially value a team that mentors.",
   "now": {
-    "date": "2026-11-02",
-    "text": "Aligning the security program for Burn and Churn Coffee, a fictional café, across three repos: a documented move from Google Workspace to Microsoft 365, eight vendor assessments, and a post-migration access review, now planned in Entra ID. Next, I'm building the café's website on Entra ID and Stripe test mode.",
-    "link": "https://github.com/MgnCoding2020/grc-paper-project-coffee-shop"
+    "date": "2026-12-26",
+    "text": "Building the website for Burn and Churn Coffee, a fictional café: a public site, staff portal and counter register. During a Microsoft 365 trial I tested Entra ID staff sign-in and SharePoint publishing menu content to the live site, with dated evidence; payments run in Stripe test mode. Its security program now tracks 41 controls and ten vendor assessments. Next: an AI order helper and a final hardening pass.",
+    "link": "https://github.com/MgnCoding2020/burn-and-churn-website"
   },
   "proofStrip": [
     { "stat": "63–70% → 99%+", "label": "Inventory audit compliance (IRDR), in one month", "source": "Amazon, 2023" },

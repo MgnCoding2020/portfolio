@@ -156,7 +156,7 @@ Status as of 2026-10-09. "Ready" means the project itself is ready; the write-up
 | # | Project | Case-study angle | Audience | Demo? | Ready? |
 |---|---|---|---|---|---|
 | 1 | **Workspace** | SharePoint-style platform; provider pattern; live tenant verified; check suite; XSS found and fixed; (later) timesheets | M365, IAM, security | **Yes**: `dist/workspace.html` | After Workspace fixes F1–F5 |
-| 2 | **GRC Security Program** (Burn and Churn Coffee) **+ Vendor Risk Assessment** | One small business, a whole program: risk register → 11 controls (NIST 800-53 ↔ PCI DSS 4.0.1) → evidence pack with Python checks → POA&M; vendor assessment rolls in as POAM-013 under SA-9 | GRC | Repo browsing | Yes |
+| 2 | **GRC Security Program** (Burn and Churn Coffee) **+ Vendor Risk Assessment** | One small business, a whole program: risk register → 41 controls (NIST 800-53 ↔ PCI DSS 4.0.1; recounted 2026-12-26, was 11 then 15) → evidence pack with Python checks → POA&M; vendor assessment rolls in as POAM-013 under SA-9 | GRC | Repo browsing | Yes |
 | 3 | **STIG / NIST 800-171 Lab** | Windows hardening with PowerShell enforcement, validation and evidence export; CMMC context | GRC (DoD), endpoint | No | Yes (small; frame it as a focused lab) |
 | 4 | **IAM Access Review Lab** | Quarterly access certification across 5 systems; least privilege, inactive accounts, SoD | IAM, GRC | No | Yes; could be a section inside #2 |
 | 5 | **WinSysConfig** | Windows settings with a paper trail: catalog, journal, verification states, safety rules, no network listener | Endpoint, IT, security | Later: mock-bridge demo | After its writes and profiles are pushed |
