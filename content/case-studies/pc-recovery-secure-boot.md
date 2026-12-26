@@ -14,7 +14,7 @@ stack: [Windows 11 Home, UEFI / Secure Boot, PowerShell, Windows Update, Microso
 <!-- DRAFT for Michael's review. Condensed from his full write-up (2026-11-28). Before merging:
      TODO(michael): get the owners' OK to feature this, even with names withheld (CLAUDE.md §1: written permission, a text is enough).
      TODO(michael): the full write-up's encryption decision says "Verify first" but not what was found -- add the result there, and here if it matters.
-     No screenshots yet: add 2-4 redacted ones (WebP, under 300 KB, real alt text) from the full write-up if wanted. -->
+     Screenshots: four cropped from the full write-up's photos (source .docx kept in gitignored private/). -->
 
 ## At a glance
 
@@ -26,6 +26,11 @@ stack: [Windows 11 Home, UEFI / Secure Boot, PowerShell, Windows Update, Microso
 ## The problem
 
 The symptoms looked like a dead drive, but the hardware tests said otherwise. Passing diagnostics plus a signature error pointed to a trust problem. Microsoft is replacing its 2011 Secure Boot certificates, which begin expiring in June 2026, and Windows Update had installed a boot loader signed with the new Windows UEFI CA 2023 certificate. This PC's firmware was HP BIOS F.33 from 2021, which didn't trust that certificate. Once the boot loader was rejected, the firmware had nothing it was allowed to start, hence the 3F0 error. Current Windows install media uses the same newly signed boot loader, which is why the earlier reinstall failed too.
+
+<figure>
+<img src="/img/pc-recovery-secure-boot/secure-boot-violation.webp" alt="A red firmware dialog at power-on titled Secure Boot Violation, reading: Invalid signature detected. Check Secure Boot Policy in Setup. One OK button." width="1600" height="404">
+<figcaption>The first screen at power-on. After OK, the firmware reported "Boot Device Not Found (3F0)": it had rejected the only thing it could start.</figcaption>
+</figure>
 
 The work had real limits. Windows 11 Home has no Group Policy Editor and isn't managed by a company, so several standard controls don't apply. The household asked for no new passwords and no change to how they sign in.
 
@@ -71,7 +76,14 @@ The work had real limits. Windows 11 Home has no Group Policy Editor and isn't m
 
 **Confirming the cause.** A PowerShell check of the firmware's signature database came back `False` for the 2023 certificate, which confirmed the diagnosis.
 
-**Hardening.** The controls follow a scam from start to finish, as in the diagram. Edge uses Cloudflare's malware-blocking DNS, uBlock Origin Lite, SmartScreen and enhanced security mode. The Scareware blocker was off by default on this PC, because Edge only turns it on automatically for machines with 5 or more CPU cores, so I turned it on. Site notifications are blocked. Quick Assist is uninstalled and Remote Assistance is off, and Windows 11 Home can't accept incoming Remote Desktop anyway. Edge sync is off on this PC only, so nothing spreads to the other household laptop. Sign-in, passwords, favorites and saved logins stayed as they were.
+<figure>
+<img src="/img/pc-recovery-secure-boot/certificate-check-false.webp" alt="An administrator PowerShell window. A Get-SecureBootUEFI db check for 'Windows UEFI CA 2023' returns False; the Secureboot AvailableUpdates registry value is 0x0; and a Get-WinEvent search for Secure Boot events 1795, 1796, 1801 and 1808 finds no matching events." width="1600" height="640">
+<figcaption>Three checks in one window: the 2023 certificate is not in the firmware's database, no certificate update is queued, and Windows has logged no Secure Boot update events.</figcaption>
+</figure>
+
+**Hardening.** The controls follow a scam from start to finish, as in the diagram. Edge uses Cloudflare's filtered DNS (malware-blocking, widened after testing to block adult content too), uBlock Origin Lite, SmartScreen and enhanced security mode. The Scareware blocker was off by default on this PC, because Edge only turns it on automatically for machines with 5 or more CPU cores, so I turned it on. Site notifications are blocked. Quick Assist is uninstalled and Remote Assistance is off, and Windows 11 Home can't accept incoming Remote Desktop anyway. Edge sync is off on this PC only, so nothing spreads to the other household laptop. Sign-in, passwords, favorites and saved logins stayed as they were.
+
+One change costs nothing and closes a common scam outright. The antivirus has a lifetime license, so I turned off its marketing and subscription notifications. Any "your antivirus has expired" message on this PC is now fake by definition, which gives the household a rule that's easy to remember.
 
 ## Decisions and trade-offs
 
@@ -88,12 +100,22 @@ The work had real limits. Windows 11 Home has no Group Policy Editor and isn't m
 
 **A near-miss.** When the newer BIOS appeared, I first suggested it might be the proper fix for the certificate problem. Checking the CPU and board ID showed it was the combination behind the bricked-board reports, so I reversed that before anything was installed. I now check the hardware identity before touching firmware.
 
+<figure>
+<img src="/img/pc-recovery-secure-boot/firmware-updates-hidden.webp" alt="PowerShell querying the Windows Update API for hidden updates. Two titles are listed: HP Inc. - Firmware - 15.33.0.0, and HP Inc. Firmware Driver Update (15.56.0.0)." width="1600" height="240">
+<figcaption>The check that the fix held: both HP firmware offers are hidden, so a later "install all" can't pick them up.</figcaption>
+</figure>
+
 ## What's verified, and what isn't
 
 - **Passed a live test:** filtered DNS (with a control lookup against Cloudflare's unfiltered resolver to prove the filter did the blocking), SmartScreen for sites and downloads, the pop-up blocker, blocked notifications, uBlock Origin Lite, the firmware hide, and an antivirus scan.
 - **Verified by configuration only:** Edge's Scareware blocker, because Microsoft publishes no test page for it. I didn't build a fake scam page to test it, since a convincing one would work as a real scam.
 - **A gap worth knowing:** SmartScreen's "suspicious site" tier only shows a warning badge and still loads the page, so that tier depends on the user noticing it.
 - **Not done:** Secure Boot is still off, and there's no separate admin account yet.
+
+<figure>
+<img src="/img/pc-recovery-secure-boot/dns-control-test.webp" alt="Two Resolve-DnsName lookups of malware.testcategory.com. Against Cloudflare's filtered resolver 1.1.1.2 it returns 0.0.0.0 and ::. Against the unfiltered resolver 1.1.1.1 it returns real Cloudflare IPv4 and IPv6 addresses." width="1600" height="560">
+<figcaption>The control lookup. The same test domain resolves normally without the filter and to 0.0.0.0 with it, so the block came from the filter, not from the domain being down.</figcaption>
+</figure>
 
 ## What I'd do next
 
